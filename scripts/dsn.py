@@ -10,6 +10,9 @@ if mode == "export":
     nc.SetViaDiameter(pcbnew.FromMM(0.8))
     nc.SetViaDrill(pcbnew.FromMM(0.4))
     b.Save(pcb)
+    # export without zones so Freerouting also routes GND as real tracks (zone stays in the .kicad_pcb)
+    for z in list(b.Zones()):
+        b.Remove(z)
     print("export", pcbnew.ExportSpecctraDSN(b, f))
 else:
     print("import", pcbnew.ImportSpecctraSES(b, f))

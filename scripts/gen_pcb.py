@@ -34,11 +34,12 @@ P = {
     "Rs1": (200, 112, 0), "RV3": (222, 112, 0), "Rp": (200, 117, 0),
     "D1": (200, 122, 0), "D2": (200, 127, 0), "Rf": (200, 132, 0), "Rg": (200, 137, 0),
     # Blok 3
-    "Rq1": (150, 142, 0), "Rq2": (150, 147, 0), "Rd1": (170, 142, 0), "Rd2": (170, 147, 0),
+    "Rq1": (130, 143, 0), "Rq2": (130, 148, 0), "Rd1": (170, 142, 0), "Rd2": (170, 147, 0),
     "Rf4": (200, 145, 0), "Rg4": (200, 150, 0), "Rout": (200, 155, 0),
     # on panel (front edge)
-    "RV1": (108, 168, 90), "SW1": (124, 180, 0), "SW2": (147, 180, 0),
-    "RV2": (170, 168, 90), "SW3": (188, 180, 0), "J2": (222, 175, 0),
+    "RV1": (108, 168, 90), "SW1": (124, 174, 0), "SW2": (147, 174, 0),
+    "Rw1": (150, 152, 0), "Rw2": (150, 157, 0), "Rw3": (150, 162, 0),
+    "RV2": (170, 168, 90), "SW3": (190, 176, 0), "J2": (222, 175, 0),
 }
 
 board = pcbnew.CreateEmptyBoard()
@@ -98,8 +99,8 @@ def silk(txt, x, y, size=1.5, left=False):
 
 silk("EEE311 ANALOG FONKSIYON URETECI", X0 + 65, Y0 + 3.5, 2.0)
 silk("+12V", 108.5, 126, 1.0, True); silk("GND", 108.5, 128.54, 1.0, True); silk("-12V", 108.5, 131.08, 1.0, True)
-silk("FREKANS", 108, 150, 1.2); silk("KADEME", 129, 186, 1.2); silk("DALGA", 152, 186, 1.2)
-silk("GENLIK", 170, 150, 1.2); silk("x1 / x0.1", 191, 186, 1.2); silk("CIKIS", 223, 180, 1.2)
+silk("FREKANS", 108, 150, 1.2); silk("KADEME", 128, 187, 1.2); silk("DALGA", 151, 187, 1.2); silk("1=56n 2=5.6n 3=560p", 128, 189.5, 0.9); silk("1=KARE 2=UCGEN 3=SINUS", 151, 189.5, 0.9)
+silk("GENLIK", 170, 150, 1.2); silk("x1 / x0.1", 194, 185, 1.2); silk("1=x1 2=x0.1", 194, 187.5, 0.9); silk("CIKIS", 223, 180, 1.2)
 silk("SINUS AYAR", 220, 118, 1.0)
 
 # GND zone on bottom copper
@@ -108,6 +109,7 @@ z = pcbnew.ZONE(board)
 z.SetLayer(pcbnew.B_Cu); z.SetNet(gnd)
 z.SetLocalClearance(mm(0.4)); z.SetMinThickness(mm(0.25))
 z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
 o = z.Outline(); o.NewOutline()
 for (px, py) in [(X0 + 0.5, Y0 + 0.5), (X0 + W - 0.5, Y0 + 0.5), (X0 + W - 0.5, Y0 + H - 0.5), (X0 + 0.5, Y0 + H - 0.5)]:
     o.Append(mm(px), mm(py))

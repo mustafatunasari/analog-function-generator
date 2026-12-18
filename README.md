@@ -32,7 +32,15 @@ f = R2 / (4 · R1 · (Rmin + RV1) · C)
 - `docs/`: şemanın PDF'i, PCB görüntüleri, malzeme listesi (CSV)
 - `scripts/`: şemayı ve PCB'yi üreten Python betikleri
 
+## Anahtarlar (DIP switch)
+| Anahtar | Tip | Kullanım |
+|---|---|---|
+| SW1 KADEME | 4'lü DIP | Sadece biri ON: 1 = 56n (90 Hz–2 kHz), 2 = 5.6n (0.9–20 kHz), 3 = 560p (9–137 kHz) |
+| SW2 DALGA | 4'lü DIP | Sadece biri ON: 1 = kare, 2 = üçgen, 3 = sinüs |
+| SW3 GENLİK | 2'li DIP | 1 = ×1, 2 = ×0.1 |
+
+Rw1–Rw3 (470 Ω), SW2'de yanlışlıkla iki anahtar birden açılırsa op-amp çıkışlarını korur.
+
 ## Notlar
-- SW1 ve SW2 için kullanılan 3 konumlu sürgülü anahtarın (CK OS103012MU1QP1) ortak bacağını, sipariş vermeden önce üretici kataloğundan kontrol edin.
 - 560 pF kapasitör NP0/C0G seramik, 56 nF ve 5.6 nF kapasitörler film (MKT) olmalı.
 - Test yükü (10 kΩ ∥ 100 pF) kartta yok; ölçüm sırasında çıkışa (J2) dışarıdan bağlanır.

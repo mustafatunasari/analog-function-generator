@@ -177,8 +177,8 @@ FCC = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 FD = "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
 FPOT = "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
 FTRIM = "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
-FSP3T = "Button_Switch_THT:SW_Slide_SP3T_Straight_CK_OS103012MU1QP1"
-FSPDT = "Button_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q"
+FDIP4 = "Button_Switch_THT:SW_DIP_SPSTx04_Slide_9.78x12.34mm_W7.62mm_P2.54mm"
+FDIP2 = "Button_Switch_THT:SW_DIP_SPSTx02_Slide_9.78x7.26mm_W7.62mm_P2.54mm"
 
 def R(ref, val, x, y, a, b, rot=0): comp("Device:R", ref, val, FR, x, y, rot, {"1": a, "2": b})
 def C(ref, val, x, y, a, b, fp=FCC, rot=0): comp("Device:C", ref, val, fp, x, y, rot, {"1": a, "2": b})
@@ -213,11 +213,11 @@ R("Rmin", "4.7k", 210, 45, "SQ", "N1A", rot=90)
 comp("Device:R_Potentiometer", "RV1", "100k lin (FREKANS)", FPOT, 235, 60, 0, {"1": "N1A", "2": "N1", "3": "N1"}, refpos=(229, 52), valpos=(229, 70))
 comp("Amplifier_Operational:TL084", "U2", "TL084", "Package_DIP:DIP-14_W7.62mm", 280, 65, 0,
      {"2": "N1", "3": "GND", "1": "TRI"}, unit=1, refpos=(284, 57), valpos=(284, 73))
-comp("Switch:SW_SP3T", "SW1", "KADEME", FSP3T, 230, 105, 0, {"3": "N1", "1": "CA", "2": "CB", "4": "CC"}, refpos=(226, 99), valpos=(226, 112))
+comp("Switch:SW_DIP_x04", "SW1", "KADEME (4lu DIP)", FDIP4, 230, 105, 0, {"1": "N1", "2": "N1", "3": "N1", "8": "CA", "7": "CB", "6": "CC", "4": "NC", "5": "NC"}, refpos=(224, 96), valpos=(222, 114))
 C("C1", "56n film", 265, 95, "CA", "TRI", fp=FCF, rot=90)
 C("C2", "5.6n film", 265, 110, "CB", "TRI", fp=FCF, rot=90)
 C("C3", "560p C0G", 265, 125, "CC", "TRI", rot=90)
-text("f = R2 / (4 * R1 * (Rmin + RV1) * C)", 112, 137, 1.5)
+text("f = R2 / (4 * R1 * (Rmin + RV1) * C)     SW1: ayni anda sadece BIR anahtar ON (1=56n, 2=5.6n, 3=560p)", 112, 137, 1.5)
 
 # ================= BLOK 2 =================
 rect(310, 25, 405, 140); text("BLOK 2 - SINUS (diyotlu sekillendirici)", 312, 23, 2, True)
@@ -237,11 +237,14 @@ R("Rq1", "4.7k", 35, 180, "SQ", "QD", rot=90)
 R("Rq2", "4.7k", 35, 205, "QD", "GND")
 comp("Amplifier_Operational:TL084", "U2", "TL084", "Package_DIP:DIP-14_W7.62mm", 75, 190, 0,
      {"12": "QD", "13": "SQB", "14": "SQB"}, unit=4, refpos=(79, 182), valpos=(79, 198))
-comp("Switch:SW_SP3T", "SW2", "DALGA", FSP3T, 130, 190, 180, {"3": "SEL", "1": "SQB", "2": "TRI", "4": "SINE"}, refpos=(126, 182), valpos=(126, 199))
+R("Rw1", "470", 100, 181, "SQB", "WSQ", rot=90)
+R("Rw2", "470", 100, 197, "TRI", "WTR", rot=90)
+R("Rw3", "470", 100, 213, "SINE", "WSN", rot=90)
+comp("Switch:SW_DIP_x04", "SW2", "DALGA (4lu DIP)", FDIP4, 138, 192, 0, {"1": "WSQ", "2": "WTR", "3": "WSN", "8": "SEL", "7": "SEL", "6": "SEL", "4": "NC", "5": "NC"}, refpos=(132, 183), valpos=(130, 201))
 comp("Device:R_Potentiometer", "RV2", "10k log (GENLIK)", FPOT, 165, 195, 0, {"1": "SEL", "2": "A1", "3": "GND"}, refpos=(170, 190), valpos=(170, 201))
 R("Rd1", "91k", 195, 180, "A1", "A01", rot=90)
 R("Rd2", "10k", 215, 200, "A01", "GND")
-comp("Switch:SW_SPDT", "SW3", "x1 / x0.1", FSPDT, 245, 190, 180, {"2": "U4P", "1": "A1", "3": "A01"}, refpos=(241, 182), valpos=(241, 199))
+comp("Switch:SW_DIP_x02", "SW3", "x1 / x0.1 (2li DIP)", FDIP2, 245, 190, 0, {"1": "A1", "4": "U4P", "2": "A01", "3": "U4P"}, refpos=(239, 184), valpos=(237, 196))
 comp("Amplifier_Operational:TL084", "U2", "TL084", "Package_DIP:DIP-14_W7.62mm", 290, 195, 0,
      {"10": "U4P", "9": "N4", "8": "O4"}, unit=3, refpos=(294, 187), valpos=(294, 203))
 R("Rf4", "2.2k", 290, 215, "O4", "N4", rot=90)
@@ -252,7 +255,7 @@ comp("Connector_Generic:Conn_01x02", "J2", "CIKIS", "Connector_PinHeader_2.54mm:
 comp("Amplifier_Operational:TL084", "U2", "TL084", "Package_DIP:DIP-14_W7.62mm", 355, 225, 0,
      {"4": "+12V", "11": "-12V"}, unit=5, refpos=(362, 222), valpos=(362, 228))
 text("U2: TL084 (TL074 de olur). A = entegrator, B = sinus yukseltec, C = cikis (x1.22), D = kare tampon.", 17, 244, 1.5)
-text("Test yuku (10k // 100p) kartta yok: olcum sirasinda J2'ye disaridan baglanir.", 17, 249, 1.5)
+text("SW2: sadece BIR anahtar ON (1=kare, 2=ucgen, 3=sinus). Rw1-3 iki anahtar birden acilirsa op-amp cikislarini korur. SW3: 1=x1, 2=x0.1. Test yuku kartta yok.", 17, 249, 1.5)
 
 # ---------------- write ----------------
 lib_symbols = [Sym("lib_symbols")] + list(used.values())
