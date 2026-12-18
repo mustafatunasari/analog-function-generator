@@ -1,0 +1,14 @@
+# KiCad gecici ve kisisel dosyalar
+*.lck
+~*.lck
+.history/
+*-backups/
+fp-info-cache
+*.kicad_prl
+_autosave-*
+
+# LTspice simulasyon ciktilari
+*.raw
+*.log
+*.net
+*.op.raw
